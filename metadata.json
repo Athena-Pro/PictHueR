@@ -1,0 +1,5 @@
+{
+  "name": "PictHueR: Image to Audio",
+  "description": "An application that transforms images into stereo audio by mapping RGB pixel data to wavetable oscillators, with an optional AI-powered processing mode using the Gemini API.",
+  "requestFramePermissions": []
+}
