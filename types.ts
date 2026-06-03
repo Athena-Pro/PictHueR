@@ -1,4 +1,3 @@
-
 export interface Tables {
   r: Float32Array;
   g: Float32Array;

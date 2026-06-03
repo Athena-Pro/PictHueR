@@ -1,4 +1,3 @@
-
 import { Preset } from './types';
 
 export const PRESETS: Preset[] = [
@@ -24,7 +23,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 256,
     dcBlock: true,
-    mode: 'direct'
+    mode: 'direct',
   },
   {
     name: 'Rhythmic Pulse',
@@ -48,7 +47,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 128,
     dcBlock: true,
-    mode: 'direct'
+    mode: 'direct',
   },
   {
     name: '2D Wavetable Scan',
@@ -72,7 +71,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0.5,
     maxDim: 256,
     dcBlock: true,
-    mode: 'direct'
+    mode: 'direct',
   },
   {
     name: 'Deep Resonance',
@@ -96,7 +95,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 512,
     dcBlock: true,
-    mode: 'direct'
+    mode: 'direct',
   },
   {
     name: 'Crystalline',
@@ -120,7 +119,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 64,
     dcBlock: true,
-    mode: 'am_noise'
+    mode: 'am_noise',
   },
   {
     name: 'Ambient Drift',
@@ -144,9 +143,9 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 256,
     dcBlock: true,
-    mode: 'direct'
+    mode: 'direct',
   },
-    {
+  {
     name: 'LFO Pulse',
     hz: 4,
     gain: 0.7,
@@ -168,7 +167,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 256,
     dcBlock: true,
-    mode: 'direct'
+    mode: 'direct',
   },
   {
     name: 'Filter Sweep',
@@ -192,7 +191,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 256,
     dcBlock: true,
-    mode: 'direct'
+    mode: 'direct',
   },
   {
     name: 'Noise Texture',
@@ -216,7 +215,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 128,
     dcBlock: false,
-    mode: 'am_noise'
+    mode: 'am_noise',
   },
   {
     name: 'FM Bells',
@@ -240,7 +239,7 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 128,
     dcBlock: true,
-    mode: 'fm'
+    mode: 'fm',
   },
   {
     name: 'Growling Bass',
@@ -264,8 +263,8 @@ export const PRESETS: Preset[] = [
     wtPosLFOAmt: 0,
     maxDim: 256,
     dcBlock: true,
-    mode: 'fm'
-  }
+    mode: 'fm',
+  },
 ];
 
 export const DEMO_IMAGE_URL = 'https://picsum.photos/seed/pichuer/600/400';

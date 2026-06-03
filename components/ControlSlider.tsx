@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 interface ControlSliderProps {
@@ -21,9 +20,8 @@ export function ControlSlider({
   isLogarithmic = false,
   onChange,
   onReset,
-  className = ''
+  className = '',
 }: ControlSliderProps) {
-
   const valueToPercentage = (val: number) => {
     if (isLogarithmic) {
       if (val <= 0) return 0;
@@ -51,7 +49,7 @@ export function ControlSlider({
     const percentage = parseFloat(e.target.value);
     onChange(percentageToValue(percentage));
   };
-  
+
   return (
     <div className={`mb-4 ${className}`}>
       <div className="flex justify-between items-center mb-1">
