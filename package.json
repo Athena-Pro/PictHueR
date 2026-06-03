@@ -12,19 +12,18 @@
   },
   "dependencies": {
     "react": "^19.1.1",
-    "@google/genai": "^1.14.0",
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0",
-    "eslint": "^8.57.0",
-    "@typescript-eslint/parser": "^7.0.2",
     "@typescript-eslint/eslint-plugin": "^7.0.2",
+    "@typescript-eslint/parser": "^7.0.2",
+    "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^8.57.0",
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",
     "prettier": "^3.3.3",
-    "@vitejs/plugin-react": "^4.3.1"
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
   }
 }

@@ -1,6 +1,11 @@
-
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Tables, AudioParams, Status, SynthesisMode, FilterType } from '../types';
+import {
+  Tables,
+  AudioParams,
+  Status,
+  SynthesisMode,
+  FilterType,
+} from '../types';
 
 const audioWorkletCode = `
 class ImageTableProcessor extends AudioWorkletProcessor {
@@ -286,7 +291,6 @@ class ImageTableProcessor extends AudioWorkletProcessor {
 registerProcessor('image-table-processor', ImageTableProcessor);
 `;
 
-
 export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
   const audioContextRef = useRef<AudioContext | null>(null);
   const workletNodeRef = useRef<AudioWorkletNode | null>(null);
@@ -301,9 +305,10 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
   const initAudio = useCallback(async () => {
     if (audioContextRef.current) return true;
     try {
-      const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioContext =
+        window.AudioContext || (window as any).webkitAudioContext;
       const ctx = new AudioContext();
-      
+
       if (ctx.state === 'running') {
         await ctx.suspend();
       }
@@ -311,7 +316,9 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
       audioContextRef.current = ctx;
       setSampleRate(ctx.sampleRate);
 
-      const blob = new Blob([audioWorkletCode], { type: 'application/javascript' });
+      const blob = new Blob([audioWorkletCode], {
+        type: 'application/javascript',
+      });
       const url = URL.createObjectURL(blob);
       await ctx.audioWorklet.addModule(url);
       URL.revokeObjectURL(url);
@@ -322,7 +329,7 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
         workletNode.port.onmessage = (event) => onMessageRef.current?.(event);
       }
       workletNode.connect(ctx.destination);
-      
+
       setStatus('ready');
       return true;
     } catch (error) {
@@ -346,8 +353,8 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
 
   const pause = useCallback(() => {
     if (status === 'running' && audioContextRef.current) {
-        audioContextRef.current.suspend();
-        setStatus('paused');
+      audioContextRef.current.suspend();
+      setStatus('paused');
     }
   }, [status]);
 
@@ -363,7 +370,10 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
   }, [status]);
 
   const stop = useCallback(() => {
-    if ((status === 'running' || status === 'paused') && audioContextRef.current) {
+    if (
+      (status === 'running' || status === 'paused') &&
+      audioContextRef.current
+    ) {
       audioContextRef.current.suspend();
       if (workletNodeRef.current) {
         workletNodeRef.current.port.postMessage({ type: 'resetPhase' });
@@ -376,31 +386,85 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
     if (workletNodeRef.current) {
       workletNodeRef.current.port.postMessage({
         type: 'tables',
-        payload: tables
+        payload: tables,
       });
     }
   }, []);
 
   const updateAudioParams = useCallback((params: AudioParams) => {
     if (workletNodeRef.current) {
-      workletNodeRef.current.port.postMessage({ type: 'hz', payload: params.hz });
-      workletNodeRef.current.port.postMessage({ type: 'gain', payload: params.gain });
-      workletNodeRef.current.port.postMessage({ type: 'centerMix', payload: params.centerMix });
-      workletNodeRef.current.port.postMessage({ type: 'edgeMod', payload: params.edgeMod });
-      workletNodeRef.current.port.postMessage({ type: 'stereoSpread', payload: params.stereoSpread });
-      workletNodeRef.current.port.postMessage({ type: 'fmHarmonicity', payload: params.fmHarmonicity });
-      workletNodeRef.current.port.postMessage({ type: 'fmDepth', payload: params.fmDepth });
-      workletNodeRef.current.port.postMessage({ type: 'lfoRate', payload: params.lfoRate });
-      workletNodeRef.current.port.postMessage({ type: 'lfoGainAmt', payload: params.lfoGainAmt });
-      workletNodeRef.current.port.postMessage({ type: 'lfoHzAmt', payload: params.lfoHzAmt });
-      workletNodeRef.current.port.postMessage({ type: 'lfoFMAmt', payload: params.lfoFMAmt });
-      workletNodeRef.current.port.postMessage({ type: 'filterType', payload: params.filterType });
-      workletNodeRef.current.port.postMessage({ type: 'filterCutoff', payload: params.filterCutoff });
-      workletNodeRef.current.port.postMessage({ type: 'filterQ', payload: params.filterQ });
-      workletNodeRef.current.port.postMessage({ type: 'filterModAmt', payload: params.filterModAmt });
-      workletNodeRef.current.port.postMessage({ type: 'wtPos', payload: params.wtPos });
-      workletNodeRef.current.port.postMessage({ type: 'wtPosRate', payload: params.wtPosRate });
-      workletNodeRef.current.port.postMessage({ type: 'wtPosLFOAmt', payload: params.wtPosLFOAmt });
+      workletNodeRef.current.port.postMessage({
+        type: 'hz',
+        payload: params.hz,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'gain',
+        payload: params.gain,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'centerMix',
+        payload: params.centerMix,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'edgeMod',
+        payload: params.edgeMod,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'stereoSpread',
+        payload: params.stereoSpread,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'fmHarmonicity',
+        payload: params.fmHarmonicity,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'fmDepth',
+        payload: params.fmDepth,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'lfoRate',
+        payload: params.lfoRate,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'lfoGainAmt',
+        payload: params.lfoGainAmt,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'lfoHzAmt',
+        payload: params.lfoHzAmt,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'lfoFMAmt',
+        payload: params.lfoFMAmt,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'filterType',
+        payload: params.filterType,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'filterCutoff',
+        payload: params.filterCutoff,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'filterQ',
+        payload: params.filterQ,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'filterModAmt',
+        payload: params.filterModAmt,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'wtPos',
+        payload: params.wtPos,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'wtPosRate',
+        payload: params.wtPosRate,
+      });
+      workletNodeRef.current.port.postMessage({
+        type: 'wtPosLFOAmt',
+        payload: params.wtPosLFOAmt,
+      });
     }
   }, []);
 
@@ -408,10 +472,10 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
     if (workletNodeRef.current) {
       workletNodeRef.current.port.postMessage({
         type: 'mode',
-        payload: { 
+        payload: {
           useNoise: mode === 'am_noise',
-          useFM: mode === 'fm'
-        }
+          useFM: mode === 'fm',
+        },
       });
     }
   }, []);
@@ -422,5 +486,16 @@ export function useAudioEngine(onMessage?: (event: MessageEvent) => void) {
     };
   }, []);
 
-  return { status, sampleRate, initAudio, start, pause, resume, stop, sendTables, updateAudioParams, updateMode };
+  return {
+    status,
+    sampleRate,
+    initAudio,
+    start,
+    pause,
+    resume,
+    stop,
+    sendTables,
+    updateAudioParams,
+    updateMode,
+  };
 }

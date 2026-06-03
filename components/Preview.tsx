@@ -7,7 +7,7 @@ interface PreviewProps {
 
 export function Preview({ imgURL, className = '' }: PreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -17,7 +17,7 @@ export function Preview({ imgURL, className = '' }: PreviewProps) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (!imgURL) return;
-    
+
     const img = new Image();
     img.crossOrigin = 'Anonymous';
     img.onload = () => {
@@ -39,19 +39,20 @@ export function Preview({ imgURL, className = '' }: PreviewProps) {
         y = 0;
         x = (canvasWidth - renderWidth) / 2;
       }
-      
+
       ctx.drawImage(img, x, y, renderWidth, renderHeight);
     };
-    
-    img.src = imgURL;
 
+    img.src = imgURL;
   }, [imgURL]);
-  
+
   return (
-    <div className={`bg-gray-900 rounded-lg p-2 flex justify-center items-center relative aspect-[3/2] ${className}`}>
-      <canvas 
-        ref={canvasRef} 
-        width={300} 
+    <div
+      className={`bg-gray-900 rounded-lg p-2 flex justify-center items-center relative aspect-[3/2] ${className}`}
+    >
+      <canvas
+        ref={canvasRef}
+        width={300}
         height={200}
         className="bg-gray-800 rounded w-full h-full"
       />

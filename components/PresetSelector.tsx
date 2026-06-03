@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Preset } from '../types';
 
@@ -13,16 +12,16 @@ export function PresetSelector({
   presets,
   currentPreset,
   onSelect,
-  className = ''
+  className = '',
 }: PresetSelectorProps) {
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const presetName = e.target.value;
-    const preset = presets.find(p => p.name === presetName);
+    const preset = presets.find((p) => p.name === presetName);
     if (preset) {
       onSelect(preset);
     }
   };
-  
+
   return (
     <div className={className}>
       <label className="block text-sm font-medium text-gray-300 mb-1">
@@ -33,7 +32,7 @@ export function PresetSelector({
         onChange={handleChange}
         className="w-full bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5"
       >
-        {presets.map(preset => (
+        {presets.map((preset) => (
           <option key={preset.name} value={preset.name}>
             {preset.name}
           </option>
